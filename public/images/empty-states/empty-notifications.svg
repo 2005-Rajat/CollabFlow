@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="100%" height="100%" fill="none">
+  <defs>
+    <linearGradient id="bellGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#edf9f4"/>
+      <stop offset="100%" stop-color="#f5fcf9"/>
+    </linearGradient>
+  </defs>
+  <rect x="20" y="20" width="280" height="180" rx="20" fill="url(#bellGrad)" stroke="#cbeee1" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <circle cx="160" cy="95" r="42" fill="#ffffff" filter="drop-shadow(0 8px 18px rgba(41, 145, 110, 0.12))"/>
+  <path d="M160 76a16 16 0 0 0-16 16v12l-4 4v2h40v-2l-4-4V92a16 16 0 0 0-16-16zm-5 38a5 5 0 0 0 10 0" fill="#29916e"/>
+  <circle cx="178" cy="80" r="4" fill="#6657e8"/>
+  <rect x="90" y="152" width="140" height="10" rx="5" fill="#caebd9"/>
+  <rect x="115" y="168" width="90" height="7" rx="3.5" fill="#e2f5ec"/>
+</svg>

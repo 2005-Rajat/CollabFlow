@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 50" width="160" height="50" fill="none">
+  <rect width="160" height="50" rx="10" fill="#fff1f3"/>
+  <circle cx="25" cy="25" r="13" fill="#e11d48"/>
+  <path d="M21 25a4 4 0 0 0 8 0c0-3-4-7-4-7s-4 4-4 7z" fill="#ffffff"/>
+  <text x="48" y="30" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#881337">GlowSkin</text>
+</svg>

@@ -1,0 +1,73 @@
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: framework
+
+spring:
+  application:
+    name: collabflow-api
+  config:
+    # Spring does not auto-load dotenv files. Run the application from backend/;
+    # this explicit Config Data import reads backend/.env as Java properties.
+    import: optional:file:./.env[.properties]
+  datasource:
+    url: ${DATABASE_URL:jdbc:mysql://localhost:3306/collabflow?useUnicode=true&characterEncoding=UTF-8&connectionCollation=utf8mb4_unicode_ci&serverTimezone=UTC}
+    username: ${DATABASE_USERNAME}
+    password: ${DATABASE_PASSWORD}
+    hikari:
+      maximum-pool-size: ${DATABASE_POOL_SIZE:10}
+      connection-timeout: 5000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+        format_sql: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  mail:
+    host: ${MAIL_HOST:}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+      mail.smtp.connectiontimeout: 5000
+      mail.smtp.timeout: 5000
+      mail.smtp.writetimeout: 5000
+  jackson:
+    time-zone: UTC
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+
+collabflow:
+  frontend-url: ${FRONTEND_URL:http://localhost:5173}
+  jwt:
+    secret: ${JWT_SECRET:}
+    issuer: collabflow-api
+    access-token-ttl: ${JWT_ACCESS_TTL:PT10M}
+    refresh-token-ttl: ${JWT_REFRESH_TTL:P30D}
+  auth:
+    refresh-cookie-secure: ${REFRESH_COOKIE_SECURE:false}
+    refresh-cookie-same-site: ${REFRESH_COOKIE_SAME_SITE:Lax}
+    refresh-cookie-name: ${REFRESH_COOKIE_NAME:collabflow_refresh}
+    verification-ttl: ${EMAIL_VERIFICATION_TTL:PT24H}
+    password-reset-ttl: ${PASSWORD_RESET_TTL:PT30M}
+    login-limit: ${AUTH_LOGIN_LIMIT:10}
+    register-limit: ${AUTH_REGISTER_LIMIT:5}
+    recovery-limit: ${AUTH_RECOVERY_LIMIT:5}
+  admin:
+    email: ${COLLABFLOW_ADMIN_EMAIL:}
+    password: ${COLLABFLOW_ADMIN_PASSWORD:}
+    name: ${COLLABFLOW_ADMIN_NAME:Platform administrator}

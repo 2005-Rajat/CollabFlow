@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+:root {
+  --cf-purple-950: #38114d;
+  --cf-purple-800: #5b2571;
+  --cf-purple-500: #9e70b1;
+  --cf-purple-300: #c7a4eb;
+  --cf-surface: #fff;
+  --cf-text: #23152b;
+}
+
+.phase-one-gate {
+  min-height: 100vh;
+  padding: 30px 24px;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: clamp(64px, 13vh, 140px);
+  color: var(--cf-text);
+  background: radial-gradient(ellipse at 50% 35%, #f5eaff 0, #fff 58%);
+}
+.phase-one-card {
+  width: min(100%, 520px);
+  padding: 40px;
+  border: 1px solid #eadcf4;
+  border-radius: 24px;
+  background: rgba(255,255,255,.9);
+  box-shadow: 0 24px 80px rgba(56,17,77,.09);
+}
+.phase-one-icon {
+  width: 48px; height: 48px; display: grid; place-items: center;
+  border-radius: 15px; color: var(--cf-purple-800); background: #f3e9fb;
+}
+.phase-one-eyebrow { display: flex; align-items: center; gap: 7px; margin-top: 26px; color: var(--cf-purple-800); font-size: 11px; font-weight: 800; letter-spacing: .1em; }
+.phase-one-card h1 { margin-top: 10px; color: var(--cf-purple-950); font-size: 28px; font-weight: 700; letter-spacing: -.03em; }
+.phase-one-card > p:not(.phase-one-eyebrow) { margin-top: 12px; color: #685c6e; font-size: 14px; line-height: 1.7; }
+.phase-one-user { display: block; margin-top: 24px; padding-top: 18px; border-top: 1px solid #eee4f3; color: #786c7c; font-size: 12px; }
+.phase-one-signout { margin-top: 18px; padding: 10px 14px; border: 1px solid #dfcce9; border-radius: 10px; color: var(--cf-purple-800); font-size: 13px; font-weight: 600; }
+.phase-one-signout:hover { background: #f8f1fc; }
+
+:root {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --brand: #6657e8;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Fluid root size: everything written in rem scales smoothly with the screen
+   and with browser zoom, instead of jumping or breaking. */
+html {
+  font-size: clamp(15px, 0.9rem + 0.2vw, 17px);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  background: #f7f8fc;
+  color: #0f172a;
+  overflow-x: clip;
+  /* clip (not hidden) so position: sticky keeps working */
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+}
+
+h1,
+h2 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid #8b7cff;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: rgba(102, 87, 232, 0.28);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

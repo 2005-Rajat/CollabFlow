@@ -1,0 +1,3 @@
+# Local credentials and generated Maven output
+.env
+target/
